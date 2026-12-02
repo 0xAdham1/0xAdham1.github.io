@@ -1,21 +1,17 @@
 (() => {
-  const toggle = document.querySelector('.menu-toggle');
-  const nav = document.querySelector('.nav-links');
-  if (!toggle || !nav) return;
-  const close = () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('is-open');
-  };
-  toggle.addEventListener('click', () => {
-    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!isOpen));
-    nav.classList.toggle('is-open', !isOpen);
+  const header = document.querySelector('.header-inner');
+  const nav = header?.querySelector('.nav-links');
+  if (!nav) return;
+  const brand = header.querySelector('.brand');
+  if (brand) brand.textContent = '0xAdham';
+  const items = [['/about/','About'],['/research/','Research'],['/d0x-me/','d0x me']];
+  const links = items.map(([url,label]) => {
+    const a = document.createElement('a');
+    a.href = url; a.textContent = label;
+    if (location.pathname === url) a.setAttribute('aria-current','page');
+    return a;
   });
-  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', close));
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') close();
-  });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 700) close();
-  });
+  nav.replaceChildren(...links);
+  nav.removeAttribute('id');
+  header.querySelector('.menu-toggle')?.remove();
 })();
