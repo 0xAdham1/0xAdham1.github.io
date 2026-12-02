@@ -1,6 +1,25 @@
 /* 0xAdham Field Notes published technical articles archive */
 window.FIELD_NOTES_POSTS = [
   {
+    "slug": "joomsday",
+    "title": "JoomsDay — Breaking Joomla’s Web Installer (CVE-2026-123214)",
+    "summary": "An overlooked installation state, a broken security boundary, and the possibility of unauthenticated configuration overwrite. A look at Joomla’s installer lifecycle and the impact of inconsistent state enforcement.",
+    "excerpt": "An overlooked installation state, a broken security boundary, and the possibility of unauthenticated configuration overwrite. A look at Joomla’s installer lifecycle and the impact of inconsistent state enforcement.",
+    "date": "2026-12-02",
+    "url": "/writing/joomsday/",
+    "topics": [
+      "Responsible disclosure",
+      "Web security research"
+    ],
+    "tags": [
+      "joomla",
+      "cve",
+      "authentication bypass",
+      "installer",
+      "appsec"
+    ]
+  },
+  {
     "slug": "krayin-crm-three-cves",
     "title": "A Patch Is Not a Fix: Chaining Krayin CRM's Blind Spots",
     "summary": "A white-box review of Krayin CRM turned up three CVEs: an incomplete-fix IDOR in the Quote module, a write-path BOLA in Mail, and a DNS-rebinding bypass of the webhook SSRF filter. Root cause, PoCs and fixes for all three, fixed in 2.2.7.",
