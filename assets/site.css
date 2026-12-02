@@ -340,3 +340,32 @@ body { font-size:15px; line-height:1.7; }
  .nav-links a { padding:11px 0; }
 }
 @media(max-width:380px) { .home-posts li { grid-template-columns:1fr;gap:3px; } }
+
+/* Digital-punk edition: original art, print-inspired contrast, readable articles. */
+:root {--bg:#080808;--panel:#141414;--panel-2:#202020;--ink:#e9e7e0;--soft:#c5c3bd;--muted:#a09e98;--line:#41413e;--red:#ffeb3b;--black:#080808}
+.brand-name {font-weight:800;letter-spacing:-.055em}
+.nav-links a[aria-current="page"] {background:var(--red);color:#080808;padding:3px 7px;text-decoration:none}
+.punk-home {max-width:960px}
+.punk-cover {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr);gap:24px;align-items:center;padding:38px 0 30px;border-bottom:1px solid var(--line)}
+.punk-copy {min-width:0}
+.punk-label {font:11px/1.5 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.punk-copy h1 {font:950 clamp(44px,8.3vw,100px)/.9 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:-.065em;margin:18px 0 15px;transform:rotate(-2deg);white-space:nowrap}
+.punk-copy h1 span {color:var(--ink);text-shadow:3px 3px #696969}
+.punk-stamp {display:inline-block;font:700 11px/1.6 var(--mono);background:var(--red);color:#080808;padding:4px 8px;transform:rotate(1deg)}
+.punk-intro {max-width:42ch;margin:18px 0;color:var(--soft)}
+.punk-links {font:12px/1.7 var(--mono);display:flex;gap:14px;flex-wrap:wrap}
+.punk-art {width:100%;max-width:390px;justify-self:end;transform:rotate(3deg)}
+.punk-home .home-feature {margin-top:26px;border:1px solid var(--line);border-left:4px solid var(--red);padding:20px 22px;background:var(--panel)}
+.punk-home .home-feature h2 {font:800 clamp(23px,4vw,35px)/1.12 system-ui,sans-serif;letter-spacing:-.045em}
+.punk-home .home-feature h2 a {text-decoration:none}
+.punk-home .home-feature h2 a:hover {text-decoration:underline}
+.punk-home .home-section-head {border-bottom:2px solid var(--ink)}
+.punk-home .home-section-head h2 {font:800 19px/1.4 var(--mono);text-transform:uppercase;letter-spacing:-.045em}
+.punk-home .home-posts li {padding:15px 0;grid-template-columns:112px minmax(0,1fr)}
+.punk-home .home-posts a {font-size:14px;text-decoration:none}
+.punk-home .home-posts a:hover {text-decoration:underline}
+.prose a {color:#e9e7e0;text-decoration-color:var(--red)}
+.prose pre {border-color:var(--line)}
+.prose code {color:#e9e7e0}
+@media(max-width:700px){.punk-cover{grid-template-columns:1fr;gap:12px;padding:24px 0}.punk-copy h1{font-size:clamp(46px,13vw,80px)}.punk-art{justify-self:center;max-width:265px}.punk-home .home-posts li{grid-template-columns:90px minmax(0,1fr)}}
+@media(max-width:380px){.punk-home .home-posts li{grid-template-columns:1fr;gap:4px}}
