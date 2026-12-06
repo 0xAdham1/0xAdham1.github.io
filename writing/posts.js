@@ -1,6 +1,23 @@
 /* 0xAdham Field Notes published technical articles archive */
 window.FIELD_NOTES_POSTS = [
   {
+  "slug": "lizard-ddr",
+  "title": "Lizard DDR — TUCTF 2026",
+  "summary": "A rhythm game, a WebSocket protocol, and a million-point run: understanding server-authoritative scoring and gameplay automation.",
+  "excerpt": "A rhythm game, a WebSocket protocol, and a million-point run: understanding server-authoritative scoring and gameplay automation.",
+  "date": "2026-12-06",
+  "url": "/writing/lizard-ddr/",
+  "topics": [
+    "CTF",
+    "Web security research"
+  ],
+  "tags": [
+    "TUCTF",
+    "websocket",
+    "game security"
+  ]
+},
+  {
     "slug": "joomsday",
     "title": "JoomsDay — Breaking Joomla’s Web Installer (CVE-2026-123214)",
     "summary": "An overlooked installation state, a broken security boundary, and the possibility of unauthenticated configuration overwrite. A look at Joomla’s installer lifecycle and the impact of inconsistent state enforcement.",
