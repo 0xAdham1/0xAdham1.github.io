@@ -1,6 +1,24 @@
 /* 0xAdham Field Notes published technical articles archive */
 window.FIELD_NOTES_POSTS = [
   {
+  "slug": "bootleg-casino",
+  "title": "Bootleg Casino — TUCTF 2026",
+  "summary": "Source code disclosure, a CBC padding oracle, and predictable randomness turn a $100 starting balance into $5.6 million in a CTF casino.",
+  "excerpt": "Source code disclosure, a CBC padding oracle, and predictable randomness turn a $100 starting balance into $5.6 million in a CTF casino.",
+  "date": "2026-12-06",
+  "url": "/writing/bootleg-casino/",
+  "topics": [
+    "CTF",
+    "Web security research"
+  ],
+  "tags": [
+    "TUCTF",
+    "cryptography",
+    "padding oracle",
+    "randomness"
+  ]
+},
+  {
   "slug": "lizard-ddr",
   "title": "Lizard DDR — TUCTF 2026",
   "summary": "A rhythm game, a WebSocket protocol, and a million-point run: understanding server-authoritative scoring and gameplay automation.",
