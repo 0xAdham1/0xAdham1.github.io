@@ -1,12 +1,12 @@
 /* 0xAdham Field Notes published technical articles archive */
 window.FIELD_NOTES_POSTS = [
   {
-    "slug": "joyride-fundscope",
+    "slug": "joyride",
     "title": "0xVoid: Joyride",
     "summary": "An Express/mysql object-injection session bypass rides the admin session with one pair of brackets; then a leaky upload and a lodash defaultsDeep prototype pollution over Socket.IO turn an attacker-controlled require() into RCE. Two linked Node.js bugs, end to end.",
     "excerpt": "An Express/mysql object-injection session bypass rides the admin session with one pair of brackets; then a leaky upload and a lodash defaultsDeep prototype pollution over Socket.IO turn an attacker-controlled require() into RCE. Two linked Node.js bugs, end to end.",
     "date": "2027-01-01",
-    "url": "/writing/joyride-fundscope/",
+    "url": "/writing/joyride/",
     "topics": [
       "CTF",
       "Web security research"
