@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 770" role="img" aria-label="Joyride exploit chain: from client bundle to RCE" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ff3428"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="770" fill="#0d0d0c"/>
+
+  <!-- arrows (drawn first, behind boxes) -->
+  <g stroke="#ff3428" stroke-width="2" marker-end="url(#ah)">
+    <line x1="360" y1="84"  x2="360" y2="110"/>
+    <line x1="360" y1="166" x2="360" y2="192"/>
+    <line x1="360" y1="248" x2="360" y2="274"/>
+    <line x1="360" y1="330" x2="360" y2="356"/>
+    <line x1="360" y1="412" x2="360" y2="438"/>
+    <line x1="360" y1="494" x2="360" y2="520"/>
+    <line x1="360" y1="576" x2="360" y2="602"/>
+    <line x1="360" y1="658" x2="360" y2="684"/>
+  </g>
+
+  <!-- 1 -->
+  <rect x="50" y="30" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="53" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">GET /assets/app.js</text>
+  <text x="360" y="71" text-anchor="middle" fill="#9a968d" font-size="12.5">client bundle leaks apiToken + the route list</text>
+
+  <!-- 2 -->
+  <rect x="50" y="112" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="135" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">apiToken[token]=1</text>
+  <text x="360" y="153" text-anchor="middle" fill="#9a968d" font-size="12.5">mysql driver reads the object as SQL, rides the admin session</text>
+
+  <!-- 3 FLAG 1 -->
+  <rect x="50" y="194" width="620" height="54" rx="9" fill="#e0a526" stroke="#b97e12"/>
+  <text x="360" y="217" text-anchor="middle" fill="#1a1205" font-size="15" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">GET /api/holdings</text>
+  <text x="360" y="235" text-anchor="middle" fill="#1a1205" font-size="12.5" font-weight="600">FLAG 1 sits in a holding's note field</text>
+
+  <!-- 4 -->
+  <rect x="50" y="276" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="299" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">GET /api/admin/models?tenant=demo</text>
+  <text x="360" y="317" text-anchor="middle" fill="#9a968d" font-size="12.5">leaks a require() path: /app/sql/hooks/&lt;tenant&gt;.hook.js</text>
+
+  <!-- 5 -->
+  <rect x="50" y="358" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="381" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700">tenant is regex-locked</text>
+  <text x="360" y="399" text-anchor="middle" fill="#9a968d" font-size="12.5">[a-z0-9], 16 max — no direct traversal, so pivot via the prototype</text>
+
+  <!-- 6 -->
+  <rect x="50" y="440" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="463" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">POST /api/import/upload</text>
+  <text x="360" y="481" text-anchor="middle" fill="#9a968d" font-size="12.5">302 skips the cleanup, so the planted .hook.js persists on disk</text>
+
+  <!-- 7 -->
+  <rect x="50" y="522" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="545" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700">Socket.IO subscribe (no auth)</text>
+  <text x="360" y="563" text-anchor="middle" fill="#9a968d" font-size="12.5">lodash defaultsDeep prototype pollution — CVE-2019-10744</text>
+
+  <!-- 8 -->
+  <rect x="50" y="604" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
+  <text x="360" y="627" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">GET /api/admin/models  (no tenant)</text>
+  <text x="360" y="645" text-anchor="middle" fill="#9a968d" font-size="12.5">opts.tenant inherited from the prototype → require() loads our module</text>
+
+  <!-- 9 FLAG 2 -->
+  <rect x="50" y="686" width="620" height="54" rx="9" fill="#e0a526" stroke="#b97e12"/>
+  <text x="360" y="709" text-anchor="middle" fill="#1a1205" font-size="15" font-weight="700">RCE as uid=10001</text>
+  <text x="360" y="727" text-anchor="middle" fill="#1a1205" font-size="12.5" font-weight="600">cat /flag.txt → FLAG 2</text>
+</svg>

@@ -1,6 +1,28 @@
 /* 0xAdham Field Notes published technical articles archive */
 window.FIELD_NOTES_POSTS = [
   {
+    "slug": "joyride-fundscope",
+    "title": "0xVoid: Joyride",
+    "summary": "An Express/mysql object-injection session bypass rides the admin session with one pair of brackets; then a leaky upload and a lodash defaultsDeep prototype pollution over Socket.IO turn an attacker-controlled require() into RCE. Two linked Node.js bugs, end to end.",
+    "excerpt": "An Express/mysql object-injection session bypass rides the admin session with one pair of brackets; then a leaky upload and a lodash defaultsDeep prototype pollution over Socket.IO turn an attacker-controlled require() into RCE. Two linked Node.js bugs, end to end.",
+    "date": "2027-01-01",
+    "url": "/writing/joyride-fundscope/",
+    "topics": [
+      "CTF",
+      "Web security research"
+    ],
+    "tags": [
+      "ctf",
+      "web",
+      "nodejs",
+      "session-bypass",
+      "prototype-pollution",
+      "lodash",
+      "cve-2019-10744",
+      "rce"
+    ]
+  },
+  {
   "slug": "bootleg-casino",
   "title": "Bootleg Casino — TUCTF 2026",
   "summary": "Source code disclosure, a CBC padding oracle, and predictable randomness turn a $100 starting balance into $5.6 million in a CTF casino.",
