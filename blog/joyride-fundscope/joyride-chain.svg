@@ -41,7 +41,7 @@
   <!-- 5 -->
   <rect x="50" y="358" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
   <text x="360" y="381" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700">tenant is regex-locked</text>
-  <text x="360" y="399" text-anchor="middle" fill="#9a968d" font-size="12.5">[a-z0-9], 16 max — no direct traversal, so pivot via the prototype</text>
+  <text x="360" y="399" text-anchor="middle" fill="#9a968d" font-size="12.5">[a-z0-9], 16 max, no direct traversal, so pivot via the prototype</text>
 
   <!-- 6 -->
   <rect x="50" y="440" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
@@ -51,7 +51,7 @@
   <!-- 7 -->
   <rect x="50" y="522" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
   <text x="360" y="545" text-anchor="middle" fill="#f0efe9" font-size="15" font-weight="700">Socket.IO subscribe (no auth)</text>
-  <text x="360" y="563" text-anchor="middle" fill="#9a968d" font-size="12.5">lodash defaultsDeep prototype pollution — CVE-2019-10744</text>
+  <text x="360" y="563" text-anchor="middle" fill="#9a968d" font-size="12.5">lodash defaultsDeep prototype pollution, CVE-2019-10744</text>
 
   <!-- 8 -->
   <rect x="50" y="604" width="620" height="54" rx="9" fill="#1b1b19" stroke="#3a3a37"/>
